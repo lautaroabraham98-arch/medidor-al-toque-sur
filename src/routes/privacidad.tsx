@@ -46,11 +46,11 @@ function Privacidad() {
           <section>
             <h2>Qué datos pedimos y para qué</h2>
             <p>
-              En el formulario pedimos tu nombre y número de WhatsApp, además de localidad, tipo de
-              lugar, situación de la instalación y conexión (opcional). Los usamos únicamente para
-              contactarte por el trámite que consultaste y responderte. Este sitio no guarda esos
-              datos en un servidor: al enviar el formulario se abre WhatsApp con tu mensaje para que
-              vos lo envíes. WhatsApp (Meta) trata esa conversación según sus propias políticas.
+              En el formulario pedimos tu nombre, localidad, tipo de lugar, situación de la
+              instalación y conexión (opcional). Los usamos únicamente para contactarte por el
+              trámite que consultaste y responderte. Este sitio no guarda esos datos en un servidor:
+              al enviar el formulario se abre WhatsApp con tu mensaje para que vos lo envíes.
+              WhatsApp (Meta) trata esa conversación según sus propias políticas.
             </p>
           </section>
           <section>

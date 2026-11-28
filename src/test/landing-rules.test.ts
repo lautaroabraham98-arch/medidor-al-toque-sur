@@ -6,31 +6,15 @@ import {
   CONEXIONES,
   leadSchema,
   LOCALIDADES,
-  normalizeArPhone,
   SITUACIONES,
   TIPOS_LUGAR,
   variantFromParam,
   whatsappUrl,
 } from "@/lib/site";
 
-describe("Argentine WhatsApp validation", () => {
-  it("accepts common local formats", () => {
-    expect(normalizeArPhone("11 2345-6789")).toBe("1123456789");
-    expect(normalizeArPhone("+54 9 11 2345 6789")).toBe("1123456789");
-    expect(normalizeArPhone("011 15 2345-6789")).toBe("1123456789");
-    expect(normalizeArPhone("221 15 123-4567")).toBe("2211234567");
-  });
-  it("rejects incomplete or foreign numbers", () => {
-    expect(normalizeArPhone("2345-6789")).toBeNull();
-    expect(normalizeArPhone("15 2345 6789")).toBeNull();
-    expect(normalizeArPhone("+1 415 555 0100")).toBeNull();
-  });
-});
-
 describe("new meter lead form", () => {
   const validLead = {
     nombre: "Ana",
-    whatsapp: "11 2345 6789",
     localidad: "Lomas de Zamora",
     tipoLugar: "Casa",
     situacion: SITUACIONES[0],
@@ -44,7 +28,6 @@ describe("new meter lead form", () => {
     expect(leadSchema.safeParse({ ...validLead, localidad: "Otra localidad" }).success).toBe(false);
     expect(leadSchema.safeParse({ ...validLead, situacion: "" }).success).toBe(false);
     expect(leadSchema.safeParse({ ...validLead, nombre: "" }).success).toBe(false);
-    expect(leadSchema.safeParse({ ...validLead, whatsapp: "" }).success).toBe(false);
   });
 
   it("offers the requested ordered choices", () => {

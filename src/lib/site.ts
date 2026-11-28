@@ -28,30 +28,6 @@ export function variantFromParam(param: string | undefined | null): Variant {
 
 /* ---------------- Validation ---------------- */
 
-/**
- * Normalizes an Argentine mobile/landline number to its 10-digit national form
- * (area code + subscriber, without 0 / 15 / +54 9). Returns null when invalid.
- * Accepts e.g. "11 2345-6789", "+54 9 11 2345 6789", "011 15 2345-6789".
- */
-export function normalizeArPhone(input: string): string | null {
-  let d = input.replace(/\D/g, "");
-  if (d.startsWith("54")) d = d.slice(2);
-  if (d.startsWith("9") && d.length === 11) d = d.slice(1);
-  if (d.startsWith("0")) d = d.slice(1);
-  if (d.length === 12) {
-    // Remove the mobile "15" prefix that follows a 2–4 digit area code.
-    for (const areaLen of [2, 3, 4]) {
-      if (d.slice(areaLen, areaLen + 2) === "15") {
-        d = d.slice(0, areaLen) + d.slice(areaLen + 2);
-        break;
-      }
-    }
-  }
-  if (d.length !== 10) return null;
-  if (!/^[1-3]/.test(d) || d.startsWith("15")) return null;
-  return d;
-}
-
 const pick = (message: string) => ({ errorMap: () => ({ message }) });
 
 export const SITUACIONES = [
@@ -95,11 +71,6 @@ export const leadSchema = z.object({
     .min(2, "Ingresá tu nombre")
     .max(60, "El nombre es muy largo")
     .regex(/^[\p{L}\s.'-]+$/u, "Usá solo letras"),
-  whatsapp: z
-    .string()
-    .trim()
-    .max(25, "Número demasiado largo")
-    .refine((v) => normalizeArPhone(v) !== null, "Ingresá un WhatsApp válido (ej: 11 2345-6789)"),
   localidad: z.enum(LOCALIDADES, pick("Elegí una localidad")),
   tipoLugar: z.enum(TIPOS_LUGAR, pick("Elegí el tipo de lugar")),
   situacion: z.enum(SITUACIONES, pick("Elegí tu situación")),

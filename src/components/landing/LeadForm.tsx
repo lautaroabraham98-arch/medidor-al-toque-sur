@@ -20,11 +20,11 @@ type Props = {
   onLocalidadChange: (value: string) => void;
 };
 
-type Field = "nombre" | "whatsapp" | "localidad" | "tipoLugar" | "situacion" | "conexion";
+type Field = "nombre" | "localidad" | "tipoLugar" | "situacion" | "conexion";
 type FieldErrors = Partial<Record<Field, string>>;
 
 const ATTR_FIELDS = ["gclid", "utm_source", "utm_medium", "utm_campaign", "utm_term"] as const;
-const FIELDS: Field[] = ["nombre", "whatsapp", "localidad", "tipoLugar", "situacion", "conexion"];
+const FIELDS: Field[] = ["nombre", "localidad", "tipoLugar", "situacion", "conexion"];
 
 function collectErrors(issues: { path: (string | number)[]; message: string }[]): FieldErrors {
   const next: FieldErrors = {};
@@ -38,7 +38,6 @@ function collectErrors(issues: { path: (string | number)[]; message: string }[])
 export function LeadForm({ variant, localidad, onLocalidadChange }: Props) {
   const navigate = useNavigate();
   const [nombre, setNombre] = useState("");
-  const [whatsapp, setWhatsapp] = useState("");
   const [tipoLugar, setTipoLugar] = useState("");
   const [situacion, setSituacion] = useState("");
   const [conexion, setConexion] = useState("");
@@ -59,7 +58,6 @@ export function LeadForm({ variant, localidad, onLocalidadChange }: Props) {
     event.preventDefault();
     const parsed = leadSchema.safeParse({
       nombre,
-      whatsapp,
       localidad,
       tipoLugar,
       situacion,
@@ -125,29 +123,6 @@ export function LeadForm({ variant, localidad, onLocalidadChange }: Props) {
           aria-describedby={describedBy("nombre")}
         />
         {err("nombre")}
-      </div>
-      <div>
-        <label htmlFor="whatsapp" className={labelClass}>
-          WhatsApp
-        </label>
-        <input
-          id="whatsapp"
-          name="whatsapp"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel-national"
-          maxLength={25}
-          placeholder="11 2345-6789"
-          className="field"
-          value={whatsapp}
-          onChange={(event) => {
-            setWhatsapp(event.target.value);
-            clearError("whatsapp");
-          }}
-          aria-invalid={!!errors.whatsapp}
-          aria-describedby={describedBy("whatsapp")}
-        />
-        {err("whatsapp")}
       </div>
       <div>
         <label htmlFor="localidad" className={labelClass}>
