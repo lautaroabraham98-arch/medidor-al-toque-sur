@@ -1,31 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
-import {
-  BadgeCheck,
-  Check,
-  ChevronDown,
-  FileCheck2,
-  Gauge,
-  MapPin,
-  ShieldCheck,
-  Zap,
-} from "lucide-react";
-import tablero1600 from "@/assets/tablero-1600.webp";
-import tablero800 from "@/assets/tablero-800.webp";
+import { Check, ChevronDown, FileText, MapPin, ShieldCheck, Zap } from "lucide-react";
 import { LeadForm } from "@/components/landing/LeadForm";
 import { MobileContactBar, SiteFooter, SiteHeader } from "@/components/landing/chrome";
 import { WhatsAppLink } from "@/components/landing/contact";
 import { WhatsAppIcon } from "@/components/landing/icons";
-import { LANDING_NOINDEX, headlineFor, variantFromParam, type Localidad } from "@/lib/site";
+import { BUSINESS, LANDING_NOINDEX, variantFromParam } from "@/lib/site";
 
 const searchSchema = z.object({
   tramite: z.string().optional().catch(undefined),
 });
 
-const TITLE = "Medidor nuevo de luz en Zona Sur | Electricista matriculado";
+const TITLE = "Alta de medidor de luz nuevo | Lautaro Abraham";
 const DESCRIPTION =
-  "Alta de medidor nuevo llave en mano en Zona Sur, GBA: instalación y pilar si hace falta, certificado DCI firmado por electricista matriculado (T3-47970) y trámite ante la distribuidora.";
+  "Instalación, certificado DCI y trámite completo para solicitar un medidor nuevo ante Edesur. Zona Sur, GBA.";
 
 export const Route = createFileRoute("/")({
   validateSearch: searchSchema,
@@ -38,7 +27,6 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "es_AR" },
-      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
     ],
@@ -47,58 +35,64 @@ export const Route = createFileRoute("/")({
   component: Landing,
 });
 
-const CHIPS = [
-  { icon: BadgeCheck, text: "Matriculado T3-47970" },
-  { icon: MapPin, text: "Zona Sur GBA" },
-  { icon: ShieldCheck, text: "Instalación bajo norma" },
-];
-
 const STEPS = [
-  { title: "Nos contás tu caso", text: "Por el formulario o mandando una foto por WhatsApp." },
-  { title: "Te pasamos presupuesto", text: "Sin cargo." },
   {
-    title: "Hacemos la instalación y firmamos el DCI",
-    text: "Hacemos la instalación y el pilar si hace falta, y firmamos el DCI.",
+    title: "Iniciás el trámite",
+    text: "Completás el formulario o nos escribís por WhatsApp.",
   },
   {
-    title: "Presentamos el trámite de alta",
-    text: "Presentamos el trámite de alta y seguimos el expediente hasta que colocan el medidor.",
+    title: "Revisamos tu caso",
+    text: "Con fotos o con una visita, vemos si hace falta instalar o adecuar el pilar, la caja o el tablero.",
+  },
+  {
+    title: "Instalación",
+    text: "Dejamos todo bajo norma y listo para el certificado (si ya la tenés hecha, este paso se omite).",
+  },
+  {
+    title: "Certificado DCI",
+    text: "Lo revisa y lo firma un electricista matriculado.",
+  },
+  {
+    title: "Solicitud del medidor",
+    text: "Presentamos el pedido ante la distribuidora.",
+  },
+  {
+    title: "Colocación del medidor",
+    text: "La distribuidora lo instala, generalmente en una semana.",
   },
 ];
 
-const INCLUDES = [
+const CASES = [
   {
     icon: Zap,
-    title: "Instalación y pilar",
-    text: "Si tu instalación o tu pilar no están en condiciones, los dejamos bajo norma. Si ya están bien, seguimos directo.",
-    items: [] as string[],
+    title: "No tengo nada instalado",
+    text: "Hacemos la instalación, el certificado y la solicitud del medidor.",
   },
   {
-    icon: FileCheck2,
-    title: "Certificado DCI",
-    text: "",
-    items: [
-      "Relevamiento de la instalación",
-      "DCI firmado por electricista matriculado",
-      "Si falta algo, te lo decimos antes de certificar",
-    ],
+    icon: ShieldCheck,
+    title: "Ya tengo el pilar o la instalación",
+    text: "Revisamos tu instalación, firmamos el certificado y pedimos el medidor. Si está en condiciones, se puede hacer con fotos, sin visita.",
   },
   {
-    icon: Gauge,
-    title: "Trámite de alta",
-    text: "",
-    items: [
-      "Armamos y presentamos la documentación",
-      "Solicitamos que la distribuidora vaya a colocar el medidor",
-      "Seguimos el expediente hasta que lo colocan",
-    ],
+    icon: MapPin,
+    title: "No sé qué necesito",
+    text: "Mandanos una foto del lugar y te decimos qué corresponde.",
   },
+];
+
+const DOCUMENTS = [
+  "DNI y CUIL del titular",
+  "Título de propiedad o comprobante de tenencia",
+  "Dirección exacta, con altura y entre calles",
+  "Fotos del frente y del lugar donde va el medidor",
+  "Cantidad de medidores que ya existen en el domicilio",
+  "Declaración jurada de domicilio (te la enviamos para firmar)",
 ];
 
 const FAQS = [
   {
     q: "¿Qué es el certificado DCI y por qué lo piden?",
-    a: "Es la Declaración de Conformidad de Instalación: un documento firmado por un electricista matriculado que acredita que tu instalación cumple la norma de seguridad. La distribuidora lo pide para dar el alta de un medidor nuevo.",
+    a: "Es la Declaración de Conformidad de Instalación: un documento firmado por un electricista matriculado que acredita que tu instalación cumple la norma de seguridad. Lo solicitan para el alta de un medidor nuevo.",
   },
   {
     q: "¿Qué papeles necesito?",
@@ -106,7 +100,7 @@ const FAQS = [
   },
   {
     q: "¿Monofásico o trifásico? ¿Cuál necesito?",
-    a: "Depende de la potencia que vas a usar. Lo definimos juntos en el presupuesto.",
+    a: "Depende de la potencia que vas a usar; lo definimos juntos en el presupuesto.",
   },
   {
     q: "No tengo pilar o el que tengo está viejo, ¿qué hago?",
@@ -114,30 +108,62 @@ const FAQS = [
   },
   {
     q: "¿Puedo pedir más de un medidor?",
-    a: "Sí. Indicá cuántos en el formulario y lo incluimos en el presupuesto.",
-  },
-  {
-    q: "¿Qué pasa si la distribuidora observa el trámite?",
-    a: "Lo corregimos y volvemos a presentar. El seguimiento del expediente está incluido.",
-  },
-  {
-    q: "¿Ustedes son la distribuidora?",
-    a: "No. Somos un servicio independiente de electricista matriculado: hacemos la instalación, firmamos el DCI y presentamos el trámite ante la distribuidora que corresponda a tu domicilio.",
+    a: "Sí, consultanos e indicá cuántos medidores necesitás.",
   },
   {
     q: "¿Trabajan en mi zona?",
-    a: "Trabajamos en Zona Sur del GBA: Lomas de Zamora, Banfield, Temperley, Lanús, Avellaneda, Quilmes, Almirante Brown, Esteban Echeverría y Ezeiza. Si estás en otra localidad, consultanos.",
+    a: "Trabajamos en Lomas de Zamora, Banfield, Temperley, Lanús, Avellaneda, Quilmes, Almirante Brown, Esteban Echeverría y Ezeiza. Si no ves tu localidad, consultanos.",
+  },
+  {
+    q: "¿Qué pasa si la distribuidora observa el trámite?",
+    a: "Lo corregimos y volvemos a presentar.",
+  },
+  {
+    q: "¿Ustedes son la distribuidora?",
+    a: "No. Es un servicio independiente de electricista matriculado.",
+  },
+  {
+    q: "¿Cuánto cuesta el trámite?",
+    a: "El valor depende de si necesitás instalación, de si la conexión es monofásica o trifásica y de si es una casa o un comercio. Te pasamos el presupuesto por escrito, con todo lo que incluye.",
+  },
+  {
+    q: "¿Qué incluye?",
+    a: "La instalación (si hace falta), el certificado DCI firmado, la solicitud del medidor y las boletas del trámite.",
+  },
+  {
+    q: "¿Cuánto tarda?",
+    a: "El certificado queda firmado en aproximadamente 2 días desde que iniciamos el trámite. Después, la distribuidora tiene hasta 15 días hábiles para instalar el medidor, y generalmente lo hace en una semana.",
+  },
+  {
+    q: "¿Tienen que ir a mi domicilio?",
+    a: "Si ya tenés el pilar en condiciones, lo revisamos con fotos y video. Si hay que instalar o adecuar algo, hacemos una visita.",
+  },
+  {
+    q: "¿Cómo se paga?",
+    a: "Se abona un anticipo del 50% para iniciar y el resto cuando el certificado está firmado. También se puede pagar en cuotas.",
+  },
+  {
+    q: "¿Qué pasa si la distribuidora rechaza el trámite?",
+    a: "Corregimos lo que haga falta y volvemos a presentarlo, sin costo adicional.",
+  },
+  {
+    q: "¿Qué diferencia hay entre conexión monofásica y trifásica?",
+    a: "La monofásica es la habitual en casas y departamentos. La trifásica se usa en comercios, locales o instalaciones con motores o mayor consumo. Si no sabés cuál tenés, una foto de tu tablero alcanza.",
+  },
+  {
+    q: "¿Sirve para comercios y obras nuevas?",
+    a: "Sí, hacemos el trámite para casas, comercios y obras nuevas.",
   },
 ];
 
 function Landing() {
   const search = Route.useSearch();
   const variant = variantFromParam(search.tramite);
-  const [localidad, setLocalidad] = useState<Localidad | "">("");
-  const headline = headlineFor(search.tramite);
+  const [localidad, setLocalidad] = useState("");
 
   function goToForm() {
     document.getElementById("formulario")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("situacion")?.focus({ preventScroll: true });
   }
 
   return (
@@ -145,70 +171,64 @@ function Landing() {
       <SiteHeader variant={variant} localidad={localidad} />
 
       <main>
-        {/* HERO */}
-        <section className="relative isolate overflow-hidden">
-          <img
-            src={tablero1600}
-            srcSet={`${tablero800} 800w, ${tablero1600} 1600w`}
-            sizes="100vw"
-            width={1600}
-            height={1024}
-            alt=""
-            aria-hidden="true"
-            decoding="async"
-            fetchPriority="low"
-            className="absolute inset-0 -z-20 h-full w-full object-cover opacity-30"
-          />
-          <div className="bg-hero-overlay absolute inset-0 -z-10" />
-
-          <div className="mx-auto grid max-w-6xl gap-5 px-4 pt-4 pb-8 md:grid-cols-[1fr_1.05fr] md:items-center md:gap-10 md:pt-12 md:pb-14">
-            <div className="animate-fade-up">
-              <h1 className="text-[1.55rem] leading-[1.15] font-extrabold tracking-tight text-foreground sm:text-4xl md:text-[2.6rem]">
-                {headline}
-              </h1>
-              <p className="mt-2.5 text-[15px] leading-snug text-muted-foreground md:mt-4 md:text-lg">
-                Hacemos la instalación y el pilar si hace falta, firmamos el DCI y presentamos el trámite de
-                alta ante la distribuidora. Un solo trabajo, de punta a punta.
+        <section className="border-b border-border bg-surface pt-20 pb-10 md:pt-28 md:pb-16">
+          <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-[1fr_0.85fr] md:items-center md:gap-14">
+            <div>
+              <p className="text-sm font-semibold tracking-wide text-primary">
+                Trámite de medidor nuevo · Zona Sur, GBA
               </p>
-              <ul className="mt-3 flex flex-wrap gap-1.5 md:mt-6 md:gap-2">
-                {CHIPS.map(({ icon: Icon, text }) => (
-                  <li
-                    key={text}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-card/90 px-2.5 py-1 text-xs font-semibold text-primary md:px-3 md:py-1.5 md:text-sm"
-                  >
-                    <Icon className="size-3.5 md:size-4" aria-hidden="true" />
+              <h1 className="mt-3 max-w-2xl text-3xl leading-tight font-bold tracking-tight text-foreground sm:text-4xl md:text-[2.75rem]">
+                Alta de medidor de luz nuevo: instalación, certificado DCI y trámite completo
+              </h1>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+                Nos ocupamos de todo el proceso ante la distribuidora (Edesur), desde la instalación
+                hasta la solicitud del medidor. Zona Sur, GBA.
+              </p>
+              <button
+                type="button"
+                onClick={goToForm}
+                className="mt-6 inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-strong"
+              >
+                Iniciar mi trámite
+              </button>
+              <ul className="mt-6 grid gap-3 text-sm text-foreground sm:grid-cols-1">
+                {[
+                  "Instalación bajo norma",
+                  "Certificado DCI firmado por electricista matriculado",
+                  "Solicitud ante la distribuidora",
+                ].map((text) => (
+                  <li key={text} className="flex items-start gap-2.5">
+                    <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                     {text}
                   </li>
                 ))}
               </ul>
+              <p className="mt-5 text-sm text-muted-foreground">
+                {BUSINESS.name} · Electricista matriculado {BUSINESS.matricula}
+              </p>
             </div>
-
             <div
               id="formulario"
-              className="animate-fade-up rounded-2xl border border-border bg-card p-4 shadow-raised [animation-delay:80ms] sm:p-6"
+              className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 shadow-card sm:p-7"
             >
               <LeadForm variant={variant} localidad={localidad} onLocalidadChange={setLocalidad} />
             </div>
           </div>
         </section>
 
-        {/* CÓMO FUNCIONA */}
-        <section aria-labelledby="como-funciona" className="border-t border-border bg-surface py-12 md:py-16">
+        <section aria-labelledby="etapas" className="py-12 md:py-16">
           <div className="mx-auto max-w-6xl px-4">
-            <h2 id="como-funciona" className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-              Cómo funciona
-            </h2>
-            <ol className="mt-7 grid gap-0 md:grid-cols-4 md:gap-6">
-              {STEPS.map(({ title, text }, i) => (
-                <li key={title} className="relative flex gap-4 pb-7 last:pb-0 md:flex-col md:gap-3 md:pb-0">
-                  {i < STEPS.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-10 bottom-0 left-5 w-px bg-primary/20 md:top-5 md:right-[-1.5rem] md:bottom-auto md:left-12 md:h-px md:w-auto"
-                    />
-                  )}
-                  <span className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground ring-4 ring-surface">
-                    {i + 1}
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold text-primary">Proceso</p>
+              <h2 id="etapas" className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">
+                Etapas del trámite
+              </h2>
+            </div>
+            <ol className="mt-8 grid gap-0 sm:grid-cols-2 lg:grid-cols-3">
+              {STEPS.map(({ title, text }, index) => (
+                <li key={title} className="flex gap-4 border-t border-border py-5 sm:px-4">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-bold text-primary">
+                    {index + 1}
                   </span>
                   <div>
                     <h3 className="font-semibold text-foreground">{title}</h3>
@@ -220,42 +240,49 @@ function Landing() {
           </div>
         </section>
 
-        {/* QUÉ INCLUYE */}
-        <section aria-labelledby="que-incluye" className="py-12 md:py-16">
+        <section
+          aria-labelledby="casos"
+          className="border-y border-border bg-surface py-12 md:py-16"
+        >
           <div className="mx-auto max-w-6xl px-4">
-            <h2 id="que-incluye" className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-              Qué incluye
+            <p className="text-sm font-semibold text-primary">Orientación</p>
+            <h2 id="casos" className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">
+              Qué tipo de caso es el tuyo
             </h2>
-            <p className="mt-2 text-[15px] text-muted-foreground">
-              Un solo trabajo, de punta a punta: instalación, certificado y trámite con el mismo matriculado.
-            </p>
-            <div className="mt-6 grid gap-3 md:grid-cols-3 md:gap-4">
-              {INCLUDES.map(({ icon: Icon, title, text, items }) => (
-                <article key={title} className="rounded-2xl border border-border bg-card p-5 shadow-card">
-                  <div className="flex items-center gap-3">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary">
-                      <Icon className="size-5 text-primary" aria-hidden="true" />
-                    </span>
-                    <h3 className="text-lg font-semibold text-foreground">{title}</h3>
-                  </div>
-                  {text && <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{text}</p>}
-                  {items.length > 0 && (
-                    <ul className="mt-3 space-y-2">
-                      {items.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-[15px] leading-snug text-foreground">
-                          <Check className="mt-0.5 size-4 shrink-0 text-accent-blue" aria-hidden="true" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {CASES.map(({ icon: Icon, title, text }) => (
+                <article key={title} className="rounded-xl border border-border bg-card p-5">
+                  <Icon className="size-5 text-primary" aria-hidden="true" />
+                  <h3 className="mt-3 font-semibold text-foreground">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* FAQ */}
+        <section aria-labelledby="documentacion" className="py-12 md:py-16">
+          <div className="mx-auto grid max-w-6xl gap-6 px-4 md:grid-cols-[0.7fr_1fr] md:gap-16">
+            <div>
+              <FileText className="size-6 text-primary" aria-hidden="true" />
+              <h2 id="documentacion" className="mt-3 text-2xl font-bold tracking-tight md:text-3xl">
+                Documentación necesaria
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Reuní estos datos para que podamos revisar y presentar la solicitud.
+              </p>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {DOCUMENTS.map((document) => (
+                <li key={document} className="flex gap-3 rounded-lg border border-border p-4">
+                  <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span className="text-sm leading-relaxed text-foreground">{document}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section aria-labelledby="faq" className="border-t border-border bg-surface py-12 md:py-16">
           <div className="mx-auto max-w-3xl px-4">
             <h2 id="faq" className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
@@ -263,7 +290,10 @@ function Landing() {
             </h2>
             <div className="mt-6 space-y-3">
               {FAQS.map(({ q, a }) => (
-                <details key={q} className="faq-item group rounded-xl border border-border bg-card shadow-card">
+                <details
+                  key={q}
+                  className="faq-item group rounded-xl border border-border bg-card shadow-card"
+                >
                   <summary className="flex cursor-pointer items-center justify-between gap-4 p-4 text-[15px] font-semibold text-foreground md:p-5">
                     {q}
                     <ChevronDown
@@ -280,29 +310,32 @@ function Landing() {
           </div>
         </section>
 
-        {/* CTA FINAL */}
-        <section className="px-4 py-14">
-          <div className="bg-cta mx-auto max-w-6xl rounded-3xl px-6 py-10 text-center text-primary-foreground md:py-14">
-            <h2 className="text-2xl font-bold tracking-tight md:text-3xl">Pedí el presupuesto de tu medidor nuevo</h2>
-            <p className="mx-auto mt-2 max-w-xl text-[15px] opacity-90">
-              Sin cargo. Mandanos una foto del frente por WhatsApp o completá el formulario.
-            </p>
-            <div className="mx-auto mt-6 flex max-w-md flex-col gap-3 sm:flex-row sm:justify-center">
+        <section className="px-4 py-12 md:py-16">
+          <div className="mx-auto max-w-6xl rounded-2xl border border-border bg-secondary px-6 py-9 md:flex md:items-center md:justify-between md:gap-8 md:px-10">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+                Iniciá el trámite de tu medidor
+              </h2>
+              <p className="mt-2 text-[15px] text-muted-foreground">
+                Dejanos tus datos o escribinos directo y te contamos cómo seguir.
+              </p>
+            </div>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row md:mt-0">
               <button
                 type="button"
                 onClick={goToForm}
-                className="inline-flex h-12 items-center justify-center rounded-xl bg-primary-foreground px-6 text-base font-semibold text-primary transition-opacity hover:opacity-90 sm:flex-1"
+                className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-strong"
               >
-                Completar formulario
+                Iniciar mi trámite
               </button>
               <WhatsAppLink
                 ubicacion="cta_final"
                 variant={variant}
                 localidad={localidad}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-whatsapp px-6 text-base font-semibold text-whatsapp-foreground transition-colors hover:bg-whatsapp-strong sm:flex-1"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-primary/25 bg-card px-5 text-sm font-semibold text-primary transition-colors hover:bg-background"
               >
                 <WhatsAppIcon className="size-5" />
-                Mandar foto por WhatsApp
+                Hablar por WhatsApp
               </WhatsAppLink>
             </div>
           </div>

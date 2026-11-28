@@ -8,15 +8,24 @@ type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   variant?: Variant | undefined;
   localidad?: string | undefined;
 };
+type WhatsAppLinkProps = LinkProps & { href?: string | undefined };
 
-export function WhatsAppLink({ children, ubicacion, variant, localidad, onClick, ...rest }: LinkProps) {
+export function WhatsAppLink({
+  children,
+  ubicacion,
+  variant,
+  localidad,
+  href,
+  onClick,
+  ...rest
+}: WhatsAppLinkProps) {
   return (
     <a
-      href={whatsappUrl(buildGenericMessage(variant))}
+      href={href ?? whatsappUrl(buildGenericMessage())}
       target="_blank"
       rel="noopener noreferrer"
       onClick={(e) => {
-        trackConversion("whatsapp_click", { variante: variant, localidad, ubicacion });
+        trackConversion("whatsapp_click", { tramite: variant, localidad, ubicacion });
         onClick?.(e);
       }}
       {...rest}
@@ -26,12 +35,19 @@ export function WhatsAppLink({ children, ubicacion, variant, localidad, onClick,
   );
 }
 
-export function PhoneLink({ children, ubicacion, variant, localidad, onClick, ...rest }: LinkProps) {
+export function PhoneLink({
+  children,
+  ubicacion,
+  variant,
+  localidad,
+  onClick,
+  ...rest
+}: LinkProps) {
   return (
     <a
       href={BUSINESS.phoneHref}
       onClick={(e) => {
-        trackConversion("phone_click", { variante: variant, localidad, ubicacion });
+        trackConversion("phone_click", { tramite: variant, localidad, ubicacion });
         onClick?.(e);
       }}
       {...rest}

@@ -7,7 +7,7 @@
 // regions that require prior consent (EEA, UK, Switzerland) and is also skipped
 // when the region can't be resolved or the browser sends Global Privacy Control.
 
-import type { Attribution } from "./site";
+import type { Attribution, Variant } from "./site";
 
 export const GOOGLE_ADS_ID = "AW-XXXXXXXXXX";
 
@@ -22,9 +22,38 @@ export type ConversionName = keyof typeof CONVERSION_LABELS;
 const IS_PLACEHOLDER = GOOGLE_ADS_ID.includes("XXXX");
 
 const CONSENT_REGIONS = new Set([
-  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU",
-  "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES",
-  "SE", "IS", "LI", "NO", "GB", "CH",
+  "AT",
+  "BE",
+  "BG",
+  "HR",
+  "CY",
+  "CZ",
+  "DK",
+  "EE",
+  "FI",
+  "FR",
+  "DE",
+  "GR",
+  "HU",
+  "IE",
+  "IT",
+  "LV",
+  "LT",
+  "LU",
+  "MT",
+  "NL",
+  "PL",
+  "PT",
+  "RO",
+  "SK",
+  "SI",
+  "ES",
+  "SE",
+  "IS",
+  "LI",
+  "NO",
+  "GB",
+  "CH",
 ]);
 
 declare global {
@@ -46,6 +75,10 @@ const queue: Array<[ConversionName, Record<string, string>]> = [];
 
 const ATTR_KEYS = ["gclid", "utm_source", "utm_medium", "utm_campaign", "utm_term"] as const;
 const ATTR_STORAGE = "lead_attribution";
+const PENDING_SUBMISSION = "pending_form_submission";
+type PendingSubmission = { tramite: Variant; localidad: string };
+let pendingSubmission: PendingSubmission | null = null;
+let pendingWhatsAppUrl: string | null = null;
 
 export function captureAttribution(): Attribution {
   if (typeof window === "undefined") return {};
@@ -68,6 +101,41 @@ export function captureAttribution(): Attribution {
     /* storage unavailable */
   }
   return merged;
+}
+
+export function markPendingFormSubmission(submission: PendingSubmission, whatsappUrl: string) {
+  pendingSubmission = submission;
+  pendingWhatsAppUrl = whatsappUrl;
+  try {
+    sessionStorage.setItem(PENDING_SUBMISSION, JSON.stringify(submission));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+export function takePendingFormWhatsAppUrl() {
+  const url = pendingWhatsAppUrl;
+  pendingWhatsAppUrl = null;
+  return url;
+}
+
+export function trackPendingFormSubmission() {
+  if (typeof window === "undefined") return;
+  let submission = pendingSubmission;
+  pendingSubmission = null;
+  try {
+    const stored = sessionStorage.getItem(PENDING_SUBMISSION);
+    sessionStorage.removeItem(PENDING_SUBMISSION);
+    if (!submission && stored) submission = JSON.parse(stored) as PendingSubmission;
+  } catch {
+    /* storage unavailable */
+  }
+  if (submission) {
+    trackConversion("form_submit", {
+      tramite: submission.tramite,
+      localidad: submission.localidad,
+    });
+  }
 }
 
 /* ---------------- Region gate + tag loading ---------------- */
@@ -144,20 +212,18 @@ function send(name: ConversionName, params: Record<string, string>) {
 }
 
 /**
- * Sends a conversion. `localidad` and `variante` (landing variant from ?tramite=)
- * always go out; any other non-empty params (conexion, uso, cantidad, instalacion,
- * ubicacion) are passed through, plus utm_* from the stored attribution.
+ * Sends a conversion. `localidad` and `tramite` (landing variant from ?tramite=)
+ * always go out, along with non-empty placement details and captured attribution.
  */
 export function trackConversion(name: ConversionName, params: Record<string, string | undefined>) {
   if (typeof window === "undefined" || state === "blocked") return;
-  const { gclid: _gclid, ...utm } = captureAttribution();
   const extra: Record<string, string> = {};
   for (const [k, v] of Object.entries(params)) if (v) extra[k] = v;
   const payload: Record<string, string> = {
     ...extra,
-    variante: params["variante"] || "general",
+    ...captureAttribution(),
+    tramite: params["tramite"] || "general",
     localidad: params["localidad"] || "sin_especificar",
-    ...utm,
   };
   if (state === "pending") {
     queue.push([name, payload]);

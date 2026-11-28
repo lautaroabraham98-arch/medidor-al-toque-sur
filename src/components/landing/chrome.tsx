@@ -9,7 +9,7 @@ type Ctx = { variant?: Variant | undefined; localidad?: string | undefined };
 
 export function SiteHeader({ variant, localidad }: Ctx) {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:h-16">
         <Link to="/" className="flex min-w-0 items-center gap-2.5" aria-label="Inicio">
           <Isotipo className="size-8 shrink-0 sm:size-9" />
@@ -109,8 +109,8 @@ export function SiteFooter({ variant, localidad }: Ctx) {
           <div className="flex items-start gap-3">
             <Isotipo className="size-9 shrink-0" />
             <p className="text-sm leading-relaxed text-foreground">
-              <strong className="font-semibold">{BUSINESS.name}</strong> · {BUSINESS.title} · Matrícula{" "}
-              {BUSINESS.matricula} · {BUSINESS.zone}
+              <strong className="font-semibold">{BUSINESS.name}</strong> · {BUSINESS.title} ·
+              Matrícula {BUSINESS.matricula} · {BUSINESS.zone}
               <br />
               <PhoneLink
                 ubicacion="footer"
@@ -130,8 +130,9 @@ export function SiteFooter({ variant, localidad }: Ctx) {
           </Link>
         </div>
         <p className="mt-6 rounded-lg border border-border bg-card p-4 text-xs leading-relaxed text-muted-foreground">
-          Servicio independiente de electricista matriculado. No somos una distribuidora eléctrica ni un
-          organismo oficial. Los nombres de empresas distribuidoras se mencionan solo a modo informativo.
+          Servicio independiente de electricista matriculado. No somos una distribuidora eléctrica
+          ni un organismo oficial. Los nombres de empresas distribuidoras se mencionan solo a modo
+          informativo.
         </p>
       </div>
     </footer>

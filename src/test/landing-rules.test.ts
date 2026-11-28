@@ -1,24 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { CANTIDADES, buildLeadMessage, headlineFor, leadSchema, normalizeArPhone, stepOneSchema, variantFromParam } from "@/lib/site";
-
-describe("headline by ?tramite", () => {
-  it("medidor", () => {
-    expect(headlineFor("medidor")).toBe(
-      "Electricista matriculado para tu medidor nuevo: instalación, DCI y trámite",
-    );
-  });
-  it("dci", () => {
-    expect(headlineFor("dci")).toBe("Electricista matriculado para tu certificado DCI y alta de medidor");
-  });
-  it("pilar", () => {
-    expect(headlineFor("pilar")).toBe("Electricista matriculado para tu pilar de luz y medidor nuevo");
-  });
-  it("missing or unknown falls back to the generic headline", () => {
-    expect(headlineFor(undefined)).toBe("Electricista matriculado: instalación, DCI y trámite de tu medidor nuevo");
-    expect(headlineFor("otra-cosa")).toBe("Electricista matriculado: instalación, DCI y trámite de tu medidor nuevo");
-    expect(variantFromParam("xyz")).toBe("general");
-  });
-});
+import {
+  BUSINESS,
+  buildGenericMessage,
+  buildLeadMessage,
+  leadSchema,
+  normalizeArPhone,
+  SITUACIONES,
+  variantFromParam,
+  whatsappUrl,
+} from "@/lib/site";
 
 describe("Argentine WhatsApp validation", () => {
   it("accepts common local formats", () => {
@@ -34,61 +24,47 @@ describe("Argentine WhatsApp validation", () => {
   });
 });
 
-describe("two-step form", () => {
-  const stepOne = { conexion: "trifasico", uso: "local", cantidad: "mas-de-4", instalacion: "sin-pilar" };
+describe("new meter lead form", () => {
+  const validLead = {
+    situacion: SITUACIONES[0],
+    localidad: "Lomas de Zamora",
+    nombre: "Ana",
+    whatsapp: "11 2345 6789",
+  };
 
-  it("cantidad options are 1, 2, 3, 4 and Más de 4", () => {
-    expect(CANTIDADES.map((o) => o.label)).toEqual(["1", "2", "3", "4", "Más de 4"]);
+  it("accepts the four requested fields and rejects missing contact details", () => {
+    expect(leadSchema.safeParse(validLead).success).toBe(true);
+    expect(leadSchema.safeParse({ ...validLead, situacion: "" }).success).toBe(false);
+    expect(leadSchema.safeParse({ ...validLead, whatsapp: "" }).success).toBe(false);
   });
-  it("step 1 requires conexión, uso, cantidad and instalación", () => {
-    expect(stepOneSchema.safeParse({ conexion: "", uso: "", cantidad: "", instalacion: "" }).success).toBe(false);
-    expect(stepOneSchema.safeParse(stepOne).success).toBe(true);
-  });
-  it("calle y altura is optional", () => {
-    const base = { ...stepOne, localidad: "Quilmes", nombre: "Ana", whatsapp: "11 2345 6789" };
-    expect(leadSchema.safeParse(base).success).toBe(true);
-    expect(leadSchema.safeParse({ ...base, whatsapp: "" }).success).toBe(false);
+
+  it("offers the requested situations", () => {
+    expect(SITUACIONES).toEqual([
+      "No tengo pilar ni instalación",
+      "Ya tengo la instalación hecha",
+      "No sé qué necesito",
+    ]);
   });
 });
 
-describe("prefilled WhatsApp message", () => {
-  it("follows the requested template", () => {
-    expect(
-      buildLeadMessage({
-        conexion: "monofasico",
-        uso: "vivienda",
-        cantidad: "1",
-        instalacion: "pilar-ok",
-        localidad: "Lanús",
-        nombre: " Ana ",
-      }),
-    ).toBe(
-      "Hola Lautaro, necesito un medidor nuevo monofásico para vivienda, cantidad: 1, instalación: ya tengo pilar en condiciones, en Lanús. Mi nombre es Ana.",
+describe("contact links and prefilled WhatsApp message", () => {
+  it("uses only the requested phone number", () => {
+    expect(BUSINESS.phoneDisplay).toBe("11 2880-3482");
+    expect(BUSINESS.phoneHref).toBe("tel:+541128803482");
+    expect(whatsappUrl("consulta")).toBe("https://wa.me/5491128803482?text=consulta");
+  });
+
+  it("uses the exact requested lead message", () => {
+    expect(buildLeadMessage("  Quilmes  ")).toBe(
+      "Hola, quiero iniciar el trámite de un medidor nuevo. Mi localidad es: Quilmes",
     );
+    expect(buildGenericMessage()).toBe(
+      "Hola, quiero iniciar el trámite de un medidor nuevo. Mi localidad es: ",
+    );
+    expect(whatsappUrl(buildLeadMessage("Lanús"))).toContain("https://wa.me/5491128803482?text=");
   });
-  it("includes the street when given and 'Más de 4' as 'más de 4'", () => {
-    const msg = buildLeadMessage({
-      conexion: "trifasico",
-      uso: "obra",
-      cantidad: "mas-de-4",
-      instalacion: "sin-pilar",
-      localidad: "Quilmes",
-      direccion: "Mitre 123",
-      nombre: "Ana",
-    });
-    expect(msg).toContain("medidor nuevo trifásico para obra o terreno, cantidad: más de 4");
-    expect(msg).toContain("en Mitre 123, Quilmes.");
-  });
-  it("adds campaign reference when gclid/utm are present", () => {
-    const msg = buildLeadMessage({
-      conexion: "no-se",
-      uso: "vivienda",
-      cantidad: "2",
-      instalacion: "no-se",
-      localidad: "Quilmes",
-      nombre: "Ana",
-      attribution: { utm_source: "google", utm_campaign: "dci", gclid: "abc" },
-    });
-    expect(msg).toContain("(Ref: google/dci · gclid abc)");
+
+  it("uses a safe fallback for unknown trámite variants", () => {
+    expect(variantFromParam("xyz")).toBe("general");
   });
 });
