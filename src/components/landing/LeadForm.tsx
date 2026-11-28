@@ -3,8 +3,11 @@ import { ArrowRight } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import {
   buildLeadMessage,
+  CONEXIONES,
   leadSchema,
+  LOCALIDADES,
   SITUACIONES,
+  TIPOS_LUGAR,
   whatsappUrl,
   type Attribution,
   type Variant,
@@ -17,11 +20,11 @@ type Props = {
   onLocalidadChange: (value: string) => void;
 };
 
-type Field = "situacion" | "localidad" | "nombre" | "whatsapp";
+type Field = "nombre" | "whatsapp" | "localidad" | "tipoLugar" | "situacion" | "conexion";
 type FieldErrors = Partial<Record<Field, string>>;
 
 const ATTR_FIELDS = ["gclid", "utm_source", "utm_medium", "utm_campaign", "utm_term"] as const;
-const FIELDS: Field[] = ["situacion", "localidad", "nombre", "whatsapp"];
+const FIELDS: Field[] = ["nombre", "whatsapp", "localidad", "tipoLugar", "situacion", "conexion"];
 
 function collectErrors(issues: { path: (string | number)[]; message: string }[]): FieldErrors {
   const next: FieldErrors = {};
@@ -34,9 +37,11 @@ function collectErrors(issues: { path: (string | number)[]; message: string }[])
 
 export function LeadForm({ variant, localidad, onLocalidadChange }: Props) {
   const navigate = useNavigate();
-  const [situacion, setSituacion] = useState("");
   const [nombre, setNombre] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
+  const [tipoLugar, setTipoLugar] = useState("");
+  const [situacion, setSituacion] = useState("");
+  const [conexion, setConexion] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [attribution, setAttribution] = useState<Attribution>({});
   const formRef = useRef<HTMLFormElement>(null);
@@ -52,7 +57,14 @@ export function LeadForm({ variant, localidad, onLocalidadChange }: Props) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const parsed = leadSchema.safeParse({ situacion, localidad, nombre, whatsapp });
+    const parsed = leadSchema.safeParse({
+      nombre,
+      whatsapp,
+      localidad,
+      tipoLugar,
+      situacion,
+      conexion,
+    });
     if (!parsed.success) {
       const next = collectErrors(parsed.error.issues);
       setErrors(next);
@@ -64,7 +76,7 @@ export function LeadForm({ variant, localidad, onLocalidadChange }: Props) {
     submittedRef.current = true;
 
     setErrors({});
-    const url = whatsappUrl(buildLeadMessage(parsed.data.localidad));
+    const url = whatsappUrl(buildLeadMessage(parsed.data));
     markPendingFormSubmission({ tramite: variant, localidad: parsed.data.localidad }, url);
     window.open(url, "_blank", "noopener,noreferrer");
     await navigate({ to: "/gracias" });
@@ -92,55 +104,6 @@ export function LeadForm({ variant, localidad, onLocalidadChange }: Props) {
       ))}
 
       <h2 className="text-xl font-bold tracking-tight text-foreground">Iniciá tu trámite</h2>
-      <div>
-        <label htmlFor="situacion" className={labelClass}>
-          Situación
-        </label>
-        <select
-          id="situacion"
-          name="situacion"
-          className="field"
-          value={situacion}
-          onChange={(event) => {
-            setSituacion(event.target.value);
-            clearError("situacion");
-          }}
-          aria-invalid={!!errors.situacion}
-          aria-describedby={describedBy("situacion")}
-        >
-          <option value="" disabled>
-            Elegí una opción
-          </option>
-          {SITUACIONES.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
-        {err("situacion")}
-      </div>
-      <div>
-        <label htmlFor="localidad" className={labelClass}>
-          Localidad
-        </label>
-        <input
-          id="localidad"
-          name="localidad"
-          type="text"
-          autoComplete="address-level2"
-          maxLength={80}
-          placeholder="Ej.: Lomas de Zamora"
-          className="field"
-          value={localidad}
-          onChange={(event) => {
-            onLocalidadChange(event.target.value);
-            clearError("localidad");
-          }}
-          aria-invalid={!!errors.localidad}
-          aria-describedby={describedBy("localidad")}
-        />
-        {err("localidad")}
-      </div>
       <div>
         <label htmlFor="nombre" className={labelClass}>
           Nombre
@@ -186,6 +149,112 @@ export function LeadForm({ variant, localidad, onLocalidadChange }: Props) {
         />
         {err("whatsapp")}
       </div>
+      <div>
+        <label htmlFor="localidad" className={labelClass}>
+          Localidad
+        </label>
+        <select
+          id="localidad"
+          name="localidad"
+          className="field"
+          value={localidad}
+          onChange={(event) => {
+            onLocalidadChange(event.target.value);
+            clearError("localidad");
+          }}
+          aria-invalid={!!errors.localidad}
+          aria-describedby={describedBy("localidad")}
+        >
+          <option value="" disabled>
+            Elegí una localidad
+          </option>
+          {LOCALIDADES.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+        {err("localidad")}
+      </div>
+      <div>
+        <label htmlFor="tipoLugar" className={labelClass}>
+          Tipo de lugar
+        </label>
+        <select
+          id="tipoLugar"
+          name="tipoLugar"
+          className="field"
+          value={tipoLugar}
+          onChange={(event) => {
+            setTipoLugar(event.target.value);
+            clearError("tipoLugar");
+          }}
+          aria-invalid={!!errors.tipoLugar}
+          aria-describedby={describedBy("tipoLugar")}
+        >
+          <option value="" disabled>
+            Elegí una opción
+          </option>
+          {TIPOS_LUGAR.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+        {err("tipoLugar")}
+      </div>
+      <div>
+        <label htmlFor="situacion" className={labelClass}>
+          Situación
+        </label>
+        <select
+          id="situacion"
+          name="situacion"
+          className="field"
+          value={situacion}
+          onChange={(event) => {
+            setSituacion(event.target.value);
+            clearError("situacion");
+          }}
+          aria-invalid={!!errors.situacion}
+          aria-describedby={describedBy("situacion")}
+        >
+          <option value="" disabled>
+            Elegí una opción
+          </option>
+          {SITUACIONES.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+        {err("situacion")}
+      </div>
+      <div>
+        <label htmlFor="conexion" className={labelClass}>
+          Conexión <span className="font-normal text-muted-foreground">(opcional)</span>
+        </label>
+        <select
+          id="conexion"
+          name="conexion"
+          className="field"
+          value={conexion}
+          onChange={(event) => {
+            setConexion(event.target.value);
+            clearError("conexion");
+          }}
+          aria-invalid={!!errors.conexion}
+          aria-describedby={describedBy("conexion")}
+        >
+          <option value="">Elegí una opción</option>
+          {CONEXIONES.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+        {err("conexion")}
+      </div>
       <button
         type="submit"
         className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-strong"
@@ -197,7 +266,8 @@ export function LeadForm({ variant, localidad, onLocalidadChange }: Props) {
         />
       </button>
       <p className="text-center text-xs leading-relaxed text-muted-foreground">
-        Usamos tus datos solo para contactarte por este trámite.
+        Después de enviar, adjuntá en el chat una foto de la pared o del pilar donde iría el
+        medidor.
       </p>
     </form>
   );

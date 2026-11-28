@@ -55,14 +55,40 @@ export function normalizeArPhone(input: string): string | null {
 const pick = (message: string) => ({ errorMap: () => ({ message }) });
 
 export const SITUACIONES = [
-  "No tengo pilar ni instalación",
-  "Ya tengo la instalación hecha",
-  "No sé qué necesito",
+  "Ya tengo el pilar y la instalación",
+  "Tengo que hacer el pilar o la instalación",
+  "No sé",
 ] as const;
 
+export const LOCALIDADES = [
+  "Lomas de Zamora",
+  "Banfield",
+  "Temperley",
+  "Lanús",
+  "Avellaneda",
+  "Quilmes",
+  "Almirante Brown",
+  "Esteban Echeverría",
+  "Ezeiza",
+  "Otra",
+] as const;
+
+export const TIPOS_LUGAR = ["Casa", "Comercio", "Obra nueva"] as const;
+export const CONEXIONES = ["Monofásica", "Trifásica", "No sé"] as const;
+
+const PLACE_PHRASES: Record<(typeof TIPOS_LUGAR)[number], string> = {
+  Casa: "mi casa",
+  Comercio: "mi comercio",
+  "Obra nueva": "una obra nueva",
+};
+
+const SITUATION_PHRASES: Record<(typeof SITUACIONES)[number], string> = {
+  "Ya tengo el pilar y la instalación": "Ya tengo el pilar y la instalación.",
+  "Tengo que hacer el pilar o la instalación": "Tengo que hacer el pilar o la instalación.",
+  "No sé": "No sé bien qué necesito.",
+};
+
 export const leadSchema = z.object({
-  situacion: z.enum(SITUACIONES, pick("Elegí tu situación")),
-  localidad: z.string().trim().min(2, "Ingresá tu localidad").max(80, "La localidad es muy larga"),
   nombre: z
     .string()
     .trim()
@@ -74,6 +100,10 @@ export const leadSchema = z.object({
     .trim()
     .max(25, "Número demasiado largo")
     .refine((v) => normalizeArPhone(v) !== null, "Ingresá un WhatsApp válido (ej: 11 2345-6789)"),
+  localidad: z.enum(LOCALIDADES, pick("Elegí una localidad")),
+  tipoLugar: z.enum(TIPOS_LUGAR, pick("Elegí el tipo de lugar")),
+  situacion: z.enum(SITUACIONES, pick("Elegí tu situación")),
+  conexion: z.enum(CONEXIONES).or(z.literal("")).default(""),
 });
 
 export type LeadInput = z.infer<typeof leadSchema>;
@@ -85,13 +115,29 @@ export type Attribution = Partial<
 /* ---------------- WhatsApp messages ---------------- */
 
 /** Prefilled WhatsApp message after a form submission. */
-export function buildLeadMessage(localidad: string): string {
-  return `Hola, quiero iniciar el trámite de un medidor nuevo. Mi localidad es: ${localidad.trim()}`;
+export function buildLeadMessage(
+  lead: Pick<LeadInput, "nombre" | "localidad" | "tipoLugar" | "situacion" | "conexion">,
+): string {
+  const situation = SITUATION_PHRASES[lead.situacion];
+  const connection =
+    lead.conexion === "Monofásica" || lead.conexion === "Trifásica"
+      ? `La conexión es ${lead.conexion.toLowerCase()}.`
+      : "";
+
+  return [
+    `Hola, soy ${lead.nombre.trim()}.`,
+    `Quiero pedir un medidor nuevo para ${PLACE_PHRASES[lead.tipoLugar]} en ${lead.localidad}.`,
+    situation,
+    connection,
+    "Te mando una foto a continuación.",
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 /** Generic WhatsApp message for the header / floating / bottom-bar buttons. */
 export function buildGenericMessage(): string {
-  return buildLeadMessage("");
+  return "Hola, quiero iniciar el trámite de un medidor nuevo. Mi localidad es: ";
 }
 
 export function whatsappUrl(message: string): string {
