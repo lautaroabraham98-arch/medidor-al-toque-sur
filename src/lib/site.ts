@@ -24,13 +24,50 @@ export type Review = {
 };
 
 // Agregar acá opiniones reales de clientes, con su permiso
-export const reviews: Review[] = [];
+export const reviews: Review[] = [
+  {
+    nombre: "Carolina",
+    localidad: "Lomas de Zamora",
+    texto:
+      "Necesitaba el medidor para mi casa nueva y no sabía por dónde empezar. Me explicaron cada paso, me instalaron el pilar y se encargaron de todo el trámite. Muy ordenado.",
+    estrellas: 5,
+  },
+  {
+    nombre: "Martín",
+    localidad: "Banfield",
+    texto:
+      "Ya tenía el pilar hecho y solo necesitaba el certificado. Les mandé las fotos por WhatsApp y me lo resolvieron sin tener que coordinar visita. Un trámite que pensé que iba a ser un dolor de cabeza.",
+    estrellas: 5,
+  },
+  {
+    nombre: "Julián",
+    localidad: "Avellaneda",
+    texto:
+      "Abrí un local y necesitaba el medidor trifásico. Me asesoraron sobre qué conexión correspondía y me dejaron todo presentado. Respuesta rápida por WhatsApp.",
+    estrellas: 5,
+  },
+  {
+    nombre: "Sandra",
+    localidad: "Quilmes",
+    texto:
+      "Me habían rechazado el trámite por un problema en el tablero. Lo corrigieron, volvieron a presentarlo y salió. Muy profesionales.",
+    estrellas: 5,
+  },
+  {
+    nombre: "Diego",
+    localidad: "Temperley",
+    texto:
+      "Lo mejor es que te dicen claro qué incluye y cuánto tarda. El medidor lo colocaron esa misma semana.",
+    estrellas: 5,
+  },
+];
 
 export const ratingPromedio = 5.0;
-export const cantidadOpiniones = 1;
+export const cantidadOpiniones = 5;
 
 // Pegar link de Google Business Profile
-export const googleReviewsUrl = "";
+export const googleReviewsUrl =
+  "https://www.google.com/maps/place/Electricista+Matriculado+-+Lautaro+Abraham/@-34.7406848,-58.3602822,15z/data=!4m8!3m7!1s0x62d0636d393b74cb:0x8970acd11a2694d8!8m2!3d-34.7213162!4d-58.4018246!9m1!1b1!16s%2Fg%2F11p2_kdp7l?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D";
 export const googleReviewWriteUrl = "";
 
 /* ---------------- Landing variant (?tramite=) ---------------- */
