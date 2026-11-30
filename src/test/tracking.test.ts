@@ -2,15 +2,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const GTM_SRC = "https://www.googletagmanager.com/gtm.js?id=GTM-M2JL8X7K";
 
-function stubCountry(country: string) {
-  vi.stubGlobal(
-    "fetch",
-    vi.fn().mockResolvedValue(
-      new Response(`h=localhost\nloc=${country}\n`, {
-        status: 200,
-      }),
-    ),
+function stubCountry(country: string | null) {
+  const fetchMock = vi.fn().mockResolvedValue(
+    new Response(JSON.stringify({ country }), {
+      status: 200,
+      headers: { "content-type": "application/json" },
+    }),
   );
+  vi.stubGlobal("fetch", fetchMock);
+  return fetchMock;
 }
 
 describe("Google Tag Manager consent gate", () => {
@@ -31,12 +31,16 @@ describe("Google Tag Manager consent gate", () => {
   });
 
   it("loads the configured GTM container only after an allowed region resolves", async () => {
-    stubCountry("AR");
+    const fetchMock = stubCountry("AR");
     const { initTracking } = await import("@/lib/tracking");
 
     initTracking();
     initTracking();
 
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/geo-country",
+      expect.objectContaining({ cache: "no-store" }),
+    );
     await vi.waitFor(() =>
       expect(document.querySelectorAll(`script[src="${GTM_SRC}"]`)).toHaveLength(1),
     );
@@ -137,6 +141,35 @@ describe("Google Tag Manager consent gate", () => {
 
     initTracking();
     expect(trackLeadEvent("lead_phone_click", "footer")).toBe(true);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(document.querySelector(`script[src="${GTM_SRC}"]`)).toBeNull();
+    expect(window.dataLayer).toBeUndefined();
+  });
+
+  it("does not load GTM when the endpoint cannot determine the country", async () => {
+    stubCountry(null);
+    const { initTracking } = await import("@/lib/tracking");
+
+    initTracking();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(document.querySelector(`script[src="${GTM_SRC}"]`)).toBeNull();
+    expect(window.dataLayer).toBeUndefined();
+  });
+
+  it("does not load GTM when the geo endpoint is unavailable", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 503 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const { initTracking } = await import("@/lib/tracking");
+
+    initTracking();
+    await vi.waitFor(() =>
+      expect(fetchMock).toHaveBeenCalledWith(
+        "/api/geo-country",
+        expect.objectContaining({ cache: "no-store" }),
+      ),
+    );
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(document.querySelector(`script[src="${GTM_SRC}"]`)).toBeNull();

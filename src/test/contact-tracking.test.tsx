@@ -13,7 +13,12 @@ describe("contact links tracking", () => {
     delete window.gtag;
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue(new Response("h=localhost\nloc=AR\n", { status: 200 })),
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ country: "AR" }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+      ),
     );
     Object.defineProperty(navigator, "globalPrivacyControl", {
       configurable: true,
@@ -26,7 +31,7 @@ describe("contact links tracking", () => {
     vi.unstubAllGlobals();
   });
 
-  it("tracks WhatsApp and phone clicks once while preserving existing Ads events", async () => {
+  it("tracks WhatsApp once through GTM and keeps the phone conversion", async () => {
     initTracking();
     render(
       <>
@@ -71,12 +76,12 @@ describe("contact links tracking", () => {
     ]);
     expect(
       gtagCommands.filter((command) => command[0] === "event" && command[1] === "whatsapp_click"),
-    ).toHaveLength(1);
+    ).toHaveLength(0);
     expect(
       gtagCommands.filter((command) => command[0] === "event" && command[1] === "phone_click"),
     ).toHaveLength(1);
     expect(
       gtagCommands.filter((command) => command[0] === "event" && command[1] === "conversion"),
-    ).toHaveLength(2);
+    ).toHaveLength(1);
   });
 });

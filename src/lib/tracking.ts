@@ -14,7 +14,6 @@ export const GOOGLE_TAG_MANAGER_ID = "GTM-M2JL8X7K";
 
 export const CONVERSION_LABELS = {
   form_submit: "LABEL_FORM_SUBMIT",
-  whatsapp_click: "LABEL_WHATSAPP_CLICK",
   phone_click: "LABEL_PHONE_CLICK",
 } as const;
 
@@ -192,25 +191,26 @@ function loadGoogleTagManager() {
 }
 
 async function resolveCountry(): Promise<string | null> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 2000);
+
   try {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 2000);
-    const res = await fetch("/cdn-cgi/trace", { signal: ctrl.signal, cache: "no-store" });
-    clearTimeout(timer);
+    const res = await fetch("/api/geo-country", { signal: ctrl.signal, cache: "no-store" });
     if (!res.ok) return null;
-    const text = await res.text();
-    const kv: Record<string, string> = {};
-    for (const line of text.split("\n")) {
-      const i = line.indexOf("=");
-      if (i > 0) kv[line.slice(0, i)] = line.slice(i + 1).trim();
-    }
-    const host = kv["h"];
-    if (host && host !== window.location.host && host !== window.location.hostname) return null;
-    const loc = kv["loc"];
-    if (!loc || loc === "XX" || loc === "T1") return null;
+
+    const payload: unknown = await res.json();
+    if (typeof payload !== "object" || payload === null || !("country" in payload)) return null;
+
+    const country = payload.country;
+    if (typeof country !== "string") return null;
+    const loc = country.trim().toUpperCase();
+    if (!/^[A-Z]{2}$/.test(loc) || loc === "XX" || loc === "T1") return null;
+
     return loc.toUpperCase();
   } catch {
     return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
 

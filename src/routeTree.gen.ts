@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as GraciasRouteImport } from './routes/gracias'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as ApiGeoCountryRouteImport } from './routes/api.geo-country'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const PrivacidadRoute = PrivacidadRouteImport.update({
   path: '/privacidad',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiGeoCountryRoute = ApiGeoCountryRouteImport.update({
+  id: '/api/geo-country',
+  path: '/api/geo-country',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/gracias': typeof GraciasRoute
   '/privacidad': typeof PrivacidadRoute
+  '/api/geo-country': typeof ApiGeoCountryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/gracias': typeof GraciasRoute
   '/privacidad': typeof PrivacidadRoute
+  '/api/geo-country': typeof ApiGeoCountryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/gracias': typeof GraciasRoute
   '/privacidad': typeof PrivacidadRoute
+  '/api/geo-country': typeof ApiGeoCountryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/gracias' | '/privacidad'
+  fullPaths: '/' | '/gracias' | '/privacidad' | '/api/geo-country'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/gracias' | '/privacidad'
-  id: '__root__' | '/' | '/gracias' | '/privacidad'
+  to: '/' | '/gracias' | '/privacidad' | '/api/geo-country'
+  id: '__root__' | '/' | '/gracias' | '/privacidad' | '/api/geo-country'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   GraciasRoute: typeof GraciasRoute
   PrivacidadRoute: typeof PrivacidadRoute
+  ApiGeoCountryRoute: typeof ApiGeoCountryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacidadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/geo-country': {
+      id: '/api/geo-country'
+      path: '/api/geo-country'
+      fullPath: '/api/geo-country'
+      preLoaderRoute: typeof ApiGeoCountryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   GraciasRoute: GraciasRoute,
   PrivacidadRoute: PrivacidadRoute,
+  ApiGeoCountryRoute: ApiGeoCountryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

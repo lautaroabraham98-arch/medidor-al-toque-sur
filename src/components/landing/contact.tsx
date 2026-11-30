@@ -25,9 +25,7 @@ export function WhatsAppLink({
       target="_blank"
       rel="noopener noreferrer"
       onClick={(e) => {
-        if (trackLeadEvent("lead_whatsapp_click", ubicacion)) {
-          trackConversion("whatsapp_click", { tramite: variant, localidad, ubicacion });
-        }
+        trackLeadEvent("lead_whatsapp_click", ubicacion);
         onClick?.(e);
       }}
       {...rest}

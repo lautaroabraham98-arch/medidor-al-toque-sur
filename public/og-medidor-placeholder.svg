@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <!-- Placeholder image for social previews; replace with a locally owned campaign image. -->
+  <title id="title">Electricista matriculado en Zona Sur</title>
+  <desc id="description">Instalación, certificado DCI y trámite de medidor nuevo con Lautaro Abraham.</desc>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="0" y="0" width="18" height="630" fill="#1e4b9c"/>
+  <rect x="80" y="130" width="94" height="94" rx="26" fill="#1e4b9c"/>
+  <path d="M137 145 106 183h19l-9 31 33-40h-19l10-29Z" fill="#ffffff"/>
+  <text x="80" y="315" fill="#1e4b9c" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="700">Electricista Matriculado</text>
+  <text x="80" y="385" fill="#2f6fe4" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="600">Instalación · DCI · Medidor nuevo</text>
+  <text x="80" y="475" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="30">Zona Sur, Buenos Aires · Matrícula T3-47970</text>
+</svg>

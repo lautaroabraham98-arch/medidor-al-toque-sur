@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" role="img" aria-labelledby="title">
+  <!-- Replace with Lautaro's authorized portrait when available. -->
+  <title id="title">Espacio reservado para la foto de Lautaro</title>
+  <rect width="480" height="480" rx="32" fill="#eef3fc"/>
+  <circle cx="240" cy="172" r="82" fill="#c6d6f1"/>
+  <path d="M91 438c11-98 70-147 149-147s138 49 149 147" fill="#c6d6f1"/>
+  <path d="m262 105-45 67h32l-14 50 51-71h-32l14-46Z" fill="#1e4b9c"/>
+</svg>
