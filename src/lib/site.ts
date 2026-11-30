@@ -16,6 +16,23 @@ export const BUSINESS = {
   whatsappNumber: "5491128803482",
 } as const;
 
+export type Review = {
+  nombre: string;
+  localidad: string;
+  texto: string;
+  estrellas: number;
+};
+
+// Agregar acá opiniones reales de clientes, con su permiso
+export const reviews: Review[] = [];
+
+export const ratingPromedio = 5.0;
+export const cantidadOpiniones = 1;
+
+// Pegar link de Google Business Profile
+export const googleReviewsUrl = "";
+export const googleReviewWriteUrl = "";
+
 /* ---------------- Landing variant (?tramite=) ---------------- */
 
 export const VARIANTS = ["medidor", "dci", "pilar", "general"] as const;

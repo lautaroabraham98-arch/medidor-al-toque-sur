@@ -3,6 +3,7 @@ import { useState } from "react";
 import { z } from "zod";
 import { Check, ChevronDown, FileText, MapPin, ShieldCheck, Zap } from "lucide-react";
 import { LeadForm } from "@/components/landing/LeadForm";
+import { Reviews } from "@/components/landing/Reviews";
 import { MobileContactBar, SiteFooter, SiteHeader } from "@/components/landing/chrome";
 import { WhatsAppLink } from "@/components/landing/contact";
 import { WhatsAppIcon } from "@/components/landing/icons";
@@ -282,6 +283,8 @@ function Landing() {
             </ul>
           </div>
         </section>
+
+        <Reviews />
 
         <section aria-labelledby="faq" className="border-t border-border bg-surface py-12 md:py-16">
           <div className="mx-auto max-w-3xl px-4">
