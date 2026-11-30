@@ -217,6 +217,8 @@ function Landing() {
           </div>
         </section>
 
+        <Reviews />
+
         <section aria-labelledby="etapas" className="py-12 md:py-16">
           <div className="mx-auto max-w-6xl px-4">
             <div className="max-w-2xl">
@@ -283,8 +285,6 @@ function Landing() {
             </ul>
           </div>
         </section>
-
-        <Reviews />
 
         <section aria-labelledby="faq" className="border-t border-border bg-surface py-12 md:py-16">
           <div className="mx-auto max-w-3xl px-4">
