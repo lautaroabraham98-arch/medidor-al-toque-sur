@@ -12,7 +12,7 @@ export const BUSINESS = {
   matricula: "T3-47970",
   zone: "Zona Sur, Buenos Aires",
   phoneDisplay: "11 2880-3482",
-  phoneHref: "tel:+541128803482",
+  phoneHref: "tel:+5491128803482",
   whatsappNumber: "5491128803482",
 } as const;
 

@@ -56,7 +56,7 @@ describe("new meter lead form", () => {
 describe("contact links and prefilled WhatsApp message", () => {
   it("uses only the requested phone number", () => {
     expect(BUSINESS.phoneDisplay).toBe("11 2880-3482");
-    expect(BUSINESS.phoneHref).toBe("tel:+541128803482");
+    expect(BUSINESS.phoneHref).toBe("tel:+5491128803482");
     expect(whatsappUrl("consulta")).toBe("https://wa.me/5491128803482?text=consulta");
   });
 
