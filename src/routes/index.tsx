@@ -8,6 +8,7 @@ import { MobileContactBar, SiteFooter, SiteHeader } from "@/components/landing/c
 import { WhatsAppLink } from "@/components/landing/contact";
 import { WhatsAppIcon } from "@/components/landing/icons";
 import { BUSINESS, LANDING_NOINDEX, variantFromParam } from "@/lib/site";
+import { trackLeadEvent } from "@/lib/tracking";
 
 const searchSchema = z.object({
   tramite: z.string().optional().catch(undefined),
@@ -162,7 +163,8 @@ function Landing() {
   const variant = variantFromParam(search.tramite);
   const [localidad, setLocalidad] = useState("");
 
-  function goToForm() {
+  function goToForm(placement: "cta_hero" | "cta_final") {
+    trackLeadEvent("lead_form_cta_click", placement);
     document.getElementById("formulario")?.scrollIntoView({ behavior: "smooth", block: "start" });
     document.getElementById("situacion")?.focus({ preventScroll: true });
   }
@@ -187,7 +189,7 @@ function Landing() {
               </p>
               <button
                 type="button"
-                onClick={goToForm}
+                onClick={() => goToForm("cta_hero")}
                 className="mt-6 inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-strong"
               >
                 Iniciar mi trámite
@@ -326,7 +328,7 @@ function Landing() {
             <div className="mt-5 flex flex-col gap-3 sm:flex-row md:mt-0">
               <button
                 type="button"
-                onClick={goToForm}
+                onClick={() => goToForm("cta_final")}
                 className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-strong"
               >
                 Iniciar mi trámite

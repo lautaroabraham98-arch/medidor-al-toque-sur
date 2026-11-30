@@ -1,10 +1,10 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { BUSINESS, buildGenericMessage, whatsappUrl, type Variant } from "@/lib/site";
-import { trackConversion } from "@/lib/tracking";
+import { trackConversion, trackLeadEvent, type LeadEventPlacement } from "@/lib/tracking";
 
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   children: ReactNode;
-  ubicacion: string;
+  ubicacion: LeadEventPlacement;
   variant?: Variant | undefined;
   localidad?: string | undefined;
 };
@@ -25,7 +25,9 @@ export function WhatsAppLink({
       target="_blank"
       rel="noopener noreferrer"
       onClick={(e) => {
-        trackConversion("whatsapp_click", { tramite: variant, localidad, ubicacion });
+        if (trackLeadEvent("lead_whatsapp_click", ubicacion)) {
+          trackConversion("whatsapp_click", { tramite: variant, localidad, ubicacion });
+        }
         onClick?.(e);
       }}
       {...rest}
@@ -47,7 +49,9 @@ export function PhoneLink({
     <a
       href={BUSINESS.phoneHref}
       onClick={(e) => {
-        trackConversion("phone_click", { tramite: variant, localidad, ubicacion });
+        if (trackLeadEvent("lead_phone_click", ubicacion)) {
+          trackConversion("phone_click", { tramite: variant, localidad, ubicacion });
+        }
         onClick?.(e);
       }}
       {...rest}

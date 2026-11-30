@@ -1,4 +1,4 @@
-// Google Ads tracking (gtag.js) + click/lead attribution.
+// Google Ads (gtag.js), Google Tag Manager + click/lead attribution.
 //
 // Replace GOOGLE_ADS_ID and the conversion labels with the real values from
 // Google Ads (Goals → Conversions → each action → "Tag setup").
@@ -10,6 +10,7 @@
 import type { Attribution, Variant } from "./site";
 
 export const GOOGLE_ADS_ID = "AW-XXXXXXXXXX";
+export const GOOGLE_TAG_MANAGER_ID = "GTM-M2JL8X7K";
 
 export const CONVERSION_LABELS = {
   form_submit: "LABEL_FORM_SUBMIT",
@@ -19,7 +20,21 @@ export const CONVERSION_LABELS = {
 
 export type ConversionName = keyof typeof CONVERSION_LABELS;
 
+export type LeadEventName =
+  "lead_whatsapp_click" | "lead_phone_click" | "lead_form_submit" | "lead_form_cta_click";
+
+export type LeadEventPlacement =
+  | "header"
+  | "flotante"
+  | "barra_inferior"
+  | "cta_final"
+  | "gracias"
+  | "footer"
+  | "formulario"
+  | "cta_hero";
+
 const IS_PLACEHOLDER = GOOGLE_ADS_ID.includes("XXXX");
+const LEAD_EVENT_DEDUPE_MS = 1000;
 
 const CONSENT_REGIONS = new Set([
   "AT",
@@ -70,6 +85,9 @@ type State = "pending" | "allowed" | "blocked";
 let state: State = "pending";
 let started = false;
 const queue: Array<[ConversionName, Record<string, string>]> = [];
+type LeadEvent = { event: LeadEventName; placement: LeadEventPlacement };
+const pendingLeadEvents: LeadEvent[] = [];
+const lastLeadEventAt = new Map<string, number>();
 
 /* ---------------- Attribution (gclid + UTM) ---------------- */
 
@@ -131,14 +149,47 @@ export function trackPendingFormSubmission() {
     /* storage unavailable */
   }
   if (submission) {
-    trackConversion("form_submit", {
-      tramite: submission.tramite,
-      localidad: submission.localidad,
-    });
+    if (trackLeadEvent("lead_form_submit", "formulario")) {
+      trackConversion("form_submit", {
+        tramite: submission.tramite,
+        localidad: submission.localidad,
+      });
+    }
   }
 }
 
 /* ---------------- Region gate + tag loading ---------------- */
+
+export function trackLeadEvent(event: LeadEventName, placement: LeadEventPlacement): boolean {
+  if (typeof window === "undefined" || state === "blocked") return false;
+
+  if (event !== "lead_form_submit") {
+    const key = `${event}:${placement}`;
+    const now = Date.now();
+    const previous = lastLeadEventAt.get(key);
+    if (previous !== undefined && now - previous < LEAD_EVENT_DEDUPE_MS) return false;
+    lastLeadEventAt.set(key, now);
+  }
+
+  const payload: LeadEvent = { event, placement };
+  if (state === "pending") {
+    pendingLeadEvents.push(payload);
+  } else {
+    window.dataLayer!.push(payload);
+  }
+  return true;
+}
+
+function loadGoogleTagManager() {
+  const src = `https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_MANAGER_ID}`;
+  if (Array.from(document.scripts).some((script) => script.src === src)) return;
+
+  window.dataLayer!.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = src;
+  document.head.appendChild(script);
+}
 
 async function resolveCountry(): Promise<string | null> {
   try {
@@ -170,6 +221,10 @@ function allow() {
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer!.push(arguments);
   };
+  loadGoogleTagManager();
+  for (const event of pendingLeadEvents.splice(0)) {
+    window.dataLayer!.push(event);
+  }
   window.gtag("js", new Date());
   window.gtag("config", GOOGLE_ADS_ID);
 
