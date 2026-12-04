@@ -286,7 +286,7 @@ function Landing() {
                         className="mt-1 size-3 shrink-0 rounded-full bg-primary ring-4 ring-white"
                         aria-hidden="true"
                       />
-                      <span className="text-sm leading-relaxed text-foreground">{item}</span>
+                      <span className="text-xs leading-snug text-foreground">{item}</span>
                     </li>
                   ))}
                 </ol>
