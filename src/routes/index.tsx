@@ -4,6 +4,7 @@ import { z } from "zod";
 import { Check, ChevronDown, FileText, MapPin, ShieldCheck, Zap } from "lucide-react";
 import { LeadForm } from "@/components/landing/LeadForm";
 import { Reviews } from "@/components/landing/Reviews";
+import { WorkGallery } from "@/components/landing/WorkGallery";
 import { MobileContactBar, SiteFooter, SiteHeader } from "@/components/landing/chrome";
 import { WhatsAppLink } from "@/components/landing/contact";
 import { WhatsAppIcon } from "@/components/landing/icons";
@@ -138,7 +139,7 @@ const FAQS = [
   },
   {
     q: "¿Tienen que ir a mi domicilio?",
-    a: "Si ya tenés el pilar en condiciones, lo revisamos con fotos y video. Si hay que instalar o adecuar algo, hacemos una visita.",
+    a: "Si ya tenés el pilar en condiciones, lo revisamos con fotos y video. Si hay que instalar o adecuar algo, hacemos una visita. La visita no tiene costo.",
   },
   {
     q: "¿Cómo se paga?",
@@ -175,8 +176,8 @@ function Landing() {
 
       <main>
         <section className="border-b border-border bg-surface pt-20 pb-10 md:pt-28 md:pb-16">
-          <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-[1fr_0.85fr] md:items-center md:gap-14">
-            <div>
+          <div className="mx-auto max-w-6xl px-4">
+            <div className="max-w-3xl">
               <p className="text-sm font-semibold tracking-wide text-primary">
                 Trámite de medidor nuevo · Zona Sur, GBA
               </p>
@@ -199,6 +200,7 @@ function Landing() {
                   "Instalación bajo norma",
                   "Certificado DCI firmado por electricista matriculado",
                   "Solicitud ante la distribuidora",
+                  "Visita sin cargo",
                 ].map((text) => (
                   <li key={text} className="flex items-start gap-2.5">
                     <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
@@ -210,14 +212,17 @@ function Landing() {
                 {BUSINESS.name} · Electricista matriculado {BUSINESS.matricula}
               </p>
             </div>
-            <div
-              id="formulario"
-              className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 shadow-card sm:p-7"
-            >
-              <LeadForm variant={variant} localidad={localidad} onLocalidadChange={setLocalidad} />
-            </div>
           </div>
         </section>
+
+        <WorkGallery />
+
+        <div
+          id="formulario"
+          className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 shadow-card sm:p-7"
+        >
+          <LeadForm variant={variant} localidad={localidad} onLocalidadChange={setLocalidad} />
+        </div>
 
         <Reviews />
 
