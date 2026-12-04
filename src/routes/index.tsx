@@ -208,10 +208,11 @@ function Landing() {
           <div className="relative z-10 mx-auto max-w-6xl px-3 lg:px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-center lg:gap-14">
             <div className="max-w-3xl">
               <h1 className="max-w-2xl text-2xl leading-tight font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl lg:text-[2.75rem] lg:text-foreground">
-                Alta de medidor de luz nuevo
+                Alta de medidor de luz nuevo: instalación, certificado DCI y trámite en Edesur
               </h1>
               <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-700 md:text-lg lg:mt-4 lg:text-muted-foreground">
-                Instalación, certificado DCI y trámite ante Edesur. Zona Sur, GBA.
+                Electricista matriculado en Zona Sur. Dejamos tu instalación lista, firmamos el DCI
+                que exige la distribuidora y presentamos el pedido del medidor.
               </p>
               <button
                 type="button"
@@ -220,9 +221,20 @@ function Landing() {
               >
                 Iniciar mi trámite
               </button>
-              <p className="mt-2 text-sm text-slate-700">
-                Visita sin cargo · Electricista matriculado {BUSINESS.matricula}
-              </p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1 text-xs font-semibold text-slate-800 lg:text-sm">
+                  <Check className="size-3 shrink-0" aria-hidden="true" />
+                  Electricista matriculado {BUSINESS.matricula}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1 text-xs text-slate-800 lg:text-sm">
+                  <Check className="size-3 shrink-0" aria-hidden="true" />
+                  Instalación bajo norma
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1 text-xs text-slate-800 lg:text-sm">
+                  <Check className="size-3 shrink-0" aria-hidden="true" />
+                  Visita sin cargo
+                </span>
+              </div>
               <img
                 src="/images/trabajos/06-pilar-ladrillo-hero.jpg"
                 alt="Pilar de medidor terminado en Zona Sur"
