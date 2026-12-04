@@ -61,7 +61,7 @@ const STEPS = [
   },
   {
     title: "Colocación del medidor",
-    text: "La distribuidora lo instala, generalmente en una semana.",
+    text: "La distribuidora lo instala, generalmente en 7 días.",
   },
 ];
 
@@ -176,7 +176,7 @@ function Landing() {
 
       <main>
         <section className="border-b border-border bg-surface pt-20 pb-10 md:pt-28 md:pb-16">
-          <div className="mx-auto max-w-6xl px-4">
+          <div className="mx-auto max-w-6xl px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-center lg:gap-14">
             <div className="max-w-3xl">
               <p className="text-sm font-semibold tracking-wide text-primary">
                 Trámite de medidor nuevo · Zona Sur, GBA
@@ -212,6 +212,33 @@ function Landing() {
                 {BUSINESS.name} · Electricista matriculado {BUSINESS.matricula}
               </p>
             </div>
+            <aside className="relative mx-auto hidden w-full max-w-[25rem] lg:block">
+              <img
+                src="/images/trabajos/06-pilar-ladrillo-hero.jpg"
+                alt="Pilar de medidor terminado en Zona Sur"
+                className="aspect-[4/5] w-full rounded-2xl object-cover"
+              />
+              <div className="absolute -bottom-6 -left-5 w-[min(22rem,calc(100%+1.25rem))] rounded-2xl bg-white p-5 shadow-card">
+                <h2 className="text-lg font-bold tracking-tight text-foreground">
+                  Así avanza tu trámite
+                </h2>
+                <ol className="relative mt-4 space-y-3 before:absolute before:top-2 before:bottom-2 before:left-[5px] before:w-px before:bg-border">
+                  {[
+                    "Hoy: visita sin cargo",
+                    "En 2 días: certificado DCI firmado",
+                    "7 días después: medidor colocado por la distribuidora",
+                  ].map((item) => (
+                    <li key={item} className="relative flex items-start gap-3">
+                      <span
+                        className="mt-1 size-3 shrink-0 rounded-full bg-primary ring-4 ring-white"
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm leading-relaxed text-foreground">{item}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </aside>
           </div>
         </section>
 
