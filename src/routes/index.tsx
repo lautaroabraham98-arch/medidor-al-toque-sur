@@ -66,9 +66,9 @@ const STEPS = [
 ];
 
 const HERO_TIMELINE = [
-  "Hoy: visita sin cargo",
-  "En 2 días: certificado DCI firmado",
-  "7 días después: medidor colocado por la distribuidora",
+  { time: "Hoy", description: "visita sin cargo" },
+  { time: "En 2 días", description: "certificado DCI firmado" },
+  { time: "7 días después", description: "medidor colocado por la distribuidora" },
 ];
 
 const CASES = [
@@ -165,6 +165,29 @@ const FAQS = [
   },
 ];
 
+function HeroTimeline({ className }: { className: string }) {
+  return (
+    <div className={`relative ${className}`}>
+      <div
+        aria-hidden="true"
+        className="absolute top-1.5 right-[16.666%] left-[16.666%] h-px bg-border"
+      />
+      <ol className="grid grid-cols-3 gap-1">
+        {HERO_TIMELINE.map(({ time, description }) => (
+          <li key={time} className="flex flex-col items-center text-center">
+            <span
+              className="z-10 size-3 rounded-full bg-primary ring-2 ring-surface"
+              aria-hidden="true"
+            />
+            <strong className="mt-1 text-xs leading-tight text-slate-900">{time}</strong>
+            <span className="text-xs leading-tight text-slate-700">{description}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 function Landing() {
   const search = Route.useSearch();
   const variant = variantFromParam(search.tramite);
@@ -184,112 +207,41 @@ function Landing() {
         <section className="relative border-b border-border bg-surface pt-14 pb-8 md:pt-16 md:pb-10 lg:pt-28 lg:pb-16">
           <div className="relative z-10 mx-auto max-w-6xl px-3 lg:px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-center lg:gap-14">
             <div className="max-w-3xl">
-              <p className="text-sm font-semibold tracking-wide text-primary">
-                Trámite de medidor nuevo · Zona Sur, GBA
-              </p>
-              <h1 className="mt-2 max-w-2xl text-2xl leading-tight font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl lg:mt-3 lg:text-[2.75rem] lg:text-foreground">
-                Alta de medidor de luz nuevo: instalación, certificado DCI y trámite completo
+              <h1 className="max-w-2xl text-2xl leading-tight font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl lg:text-[2.75rem] lg:text-foreground">
+                Alta de medidor de luz nuevo
               </h1>
               <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-700 md:text-lg lg:mt-4 lg:text-muted-foreground">
-                Nos ocupamos de todo el proceso ante la distribuidora (Edesur), desde la instalación
-                hasta la solicitud del medidor. Zona Sur, GBA.
+                Instalación, certificado DCI y trámite ante Edesur. Zona Sur, GBA.
               </p>
               <button
                 type="button"
                 onClick={() => goToForm("cta_hero")}
-                className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-strong lg:hidden"
+                className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-strong lg:mt-6 lg:w-auto lg:text-base"
               >
                 Iniciar mi trámite
               </button>
+              <p className="mt-2 text-sm text-slate-700">
+                Visita sin cargo · Electricista matriculado {BUSINESS.matricula}
+              </p>
               <img
                 src="/images/trabajos/06-pilar-ladrillo-hero.jpg"
                 alt="Pilar de medidor terminado en Zona Sur"
                 fetchPriority="high"
                 className="mx-auto mt-4 aspect-[16/10] w-4/5 max-w-[360px] rounded-2xl object-cover object-center shadow-sm lg:hidden"
               />
-              <div className="relative mt-4 lg:hidden">
-                <div
-                  aria-hidden="true"
-                  className="absolute top-1.5 right-[16.666%] left-[16.666%] h-px bg-border"
-                />
-                <ol className="grid grid-cols-3 gap-1">
-                  <li className="flex flex-col items-center text-center">
-                    <span
-                      className="z-10 size-3 rounded-full bg-primary ring-2 ring-surface"
-                      aria-hidden="true"
-                    />
-                    <strong className="mt-1 text-xs leading-tight text-slate-900">Hoy</strong>
-                    <span className="text-xs leading-tight text-slate-700">visita sin cargo</span>
-                  </li>
-                  <li className="flex flex-col items-center text-center">
-                    <span
-                      className="z-10 size-3 rounded-full bg-primary ring-2 ring-surface"
-                      aria-hidden="true"
-                    />
-                    <strong className="mt-1 text-xs leading-tight text-slate-900">En 2 días</strong>
-                    <span className="text-xs leading-tight text-slate-700">
-                      certificado DCI firmado
-                    </span>
-                  </li>
-                  <li className="flex flex-col items-center text-center">
-                    <span
-                      className="z-10 size-3 rounded-full bg-primary ring-2 ring-surface"
-                      aria-hidden="true"
-                    />
-                    <strong className="mt-1 text-xs leading-tight text-slate-900">
-                      7 días después
-                    </strong>
-                    <span className="text-xs leading-tight text-slate-700">
-                      medidor colocado por la distribuidora
-                    </span>
-                  </li>
-                </ol>
-              </div>
-              <button
-                type="button"
-                onClick={() => goToForm("cta_hero")}
-                className="mt-6 hidden h-12 items-center justify-center rounded-xl bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-strong lg:inline-flex"
-              >
-                Iniciar mi trámite
-              </button>
-              <ul className="mt-4 grid gap-2.5 text-xs text-slate-900 sm:grid-cols-1 lg:mt-6 lg:gap-3 lg:text-sm lg:text-foreground">
-                {[
-                  "Instalación bajo norma",
-                  "Certificado DCI firmado por electricista matriculado",
-                  "Solicitud ante la distribuidora",
-                  "Visita sin cargo",
-                ].map((text) => (
-                  <li key={text} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                    {text}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-xs text-slate-700 lg:mt-5 lg:text-sm lg:text-muted-foreground">
-                {BUSINESS.name} · Electricista matriculado {BUSINESS.matricula}
-              </p>
+              <HeroTimeline className="mt-4 lg:hidden" />
             </div>
-            <aside className="relative mx-auto hidden w-full max-w-[25rem] lg:block">
+            <aside className="mx-auto hidden w-full max-w-[25rem] lg:block">
               <img
                 src="/images/trabajos/06-pilar-ladrillo-hero.jpg"
                 alt="Pilar de medidor terminado en Zona Sur"
-                className="aspect-[4/3] w-full rounded-2xl object-cover"
+                className="aspect-[4/3] w-full rounded-2xl object-cover object-center shadow-sm"
               />
-              <div className="absolute -bottom-6 -left-5 w-[min(22rem,calc(100%+1.25rem))] rounded-2xl bg-white p-5 shadow-card">
+              <div className="relative z-10 -mt-4 w-full rounded-2xl bg-white p-3 shadow-lg">
                 <h2 className="text-lg font-bold tracking-tight text-foreground">
                   Así avanza tu trámite
                 </h2>
-                <ol className="relative mt-4 space-y-3 before:absolute before:top-2 before:bottom-2 before:left-[5px] before:w-px before:bg-border">
-                  {HERO_TIMELINE.map((item) => (
-                    <li key={item} className="relative flex items-start gap-3">
-                      <span
-                        className="mt-1 size-3 shrink-0 rounded-full bg-primary ring-4 ring-white"
-                        aria-hidden="true"
-                      />
-                      <span className="text-xs leading-snug text-foreground">{item}</span>
-                    </li>
-                  ))}
-                </ol>
+                <HeroTimeline className="mt-3" />
               </div>
             </aside>
           </div>
