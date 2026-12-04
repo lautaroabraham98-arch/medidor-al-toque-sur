@@ -182,54 +182,77 @@ function Landing() {
 
       <main>
         <section className="relative border-b border-border bg-surface pt-14 pb-8 md:pt-16 md:pb-10 lg:pt-28 lg:pb-16">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden lg:hidden"
-          >
-            <img
-              src="/images/trabajos/06-pilar-ladrillo-hero.jpg"
-              alt=""
-              fetchPriority="high"
-              className="h-full w-full scale-110 object-cover blur-sm"
-            />
-            <div className="absolute inset-0 bg-white/65" />
-          </div>
-          <div className="relative z-10 mx-auto max-w-6xl px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-center lg:gap-14">
-            <div className="max-w-3xl rounded-2xl bg-white/95 p-3 shadow-card backdrop-blur-sm sm:p-4 lg:rounded-none lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
+          <div className="relative z-10 mx-auto max-w-6xl px-3 lg:px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-center lg:gap-14">
+            <div className="max-w-3xl">
               <p className="text-sm font-semibold tracking-wide text-primary">
                 Trámite de medidor nuevo · Zona Sur, GBA
               </p>
-              <h1 className="mt-2 max-w-2xl text-2xl leading-tight font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl lg:mt-3 lg:text-[2.75rem]">
+              <h1 className="mt-2 max-w-2xl text-2xl leading-tight font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl lg:mt-3 lg:text-[2.75rem] lg:text-foreground">
                 Alta de medidor de luz nuevo: instalación, certificado DCI y trámite completo
               </h1>
-              <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg lg:mt-4">
+              <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-700 md:text-lg lg:mt-4 lg:text-muted-foreground">
                 Nos ocupamos de todo el proceso ante la distribuidora (Edesur), desde la instalación
                 hasta la solicitud del medidor. Zona Sur, GBA.
               </p>
               <button
                 type="button"
                 onClick={() => goToForm("cta_hero")}
-                className="mt-4 inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-strong lg:mt-6"
+                className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-strong lg:hidden"
               >
                 Iniciar mi trámite
               </button>
-              <div className="mt-3 rounded-xl border border-border/70 bg-white/95 px-3 py-2.5 shadow-card backdrop-blur-sm lg:hidden">
-                <h2 className="text-sm font-bold tracking-tight text-foreground">
-                  Así avanza tu trámite
-                </h2>
-                <ol className="relative mt-2 space-y-1 before:absolute before:top-1 before:bottom-1 before:left-[3.5px] before:w-px before:bg-border">
-                  {HERO_TIMELINE.map((item) => (
-                    <li key={item} className="relative flex items-center gap-2 whitespace-nowrap">
-                      <span
-                        className="size-2 shrink-0 rounded-full bg-primary ring-2 ring-white"
-                        aria-hidden="true"
-                      />
-                      <span className="text-[10px] leading-4 text-foreground">{item}</span>
-                    </li>
-                  ))}
+              <img
+                src="/images/trabajos/06-pilar-ladrillo-hero.jpg"
+                alt="Pilar de medidor terminado en Zona Sur"
+                fetchPriority="high"
+                className="mx-auto mt-4 aspect-[16/10] w-4/5 max-w-[360px] rounded-2xl object-cover object-center shadow-sm lg:hidden"
+              />
+              <div className="relative mt-4 lg:hidden">
+                <div
+                  aria-hidden="true"
+                  className="absolute top-1.5 right-[16.666%] left-[16.666%] h-px bg-border"
+                />
+                <ol className="grid grid-cols-3 gap-1">
+                  <li className="flex flex-col items-center text-center">
+                    <span
+                      className="z-10 size-3 rounded-full bg-primary ring-2 ring-surface"
+                      aria-hidden="true"
+                    />
+                    <strong className="mt-1 text-xs leading-tight text-slate-900">Hoy</strong>
+                    <span className="text-xs leading-tight text-slate-700">visita sin cargo</span>
+                  </li>
+                  <li className="flex flex-col items-center text-center">
+                    <span
+                      className="z-10 size-3 rounded-full bg-primary ring-2 ring-surface"
+                      aria-hidden="true"
+                    />
+                    <strong className="mt-1 text-xs leading-tight text-slate-900">En 2 días</strong>
+                    <span className="text-xs leading-tight text-slate-700">
+                      certificado DCI firmado
+                    </span>
+                  </li>
+                  <li className="flex flex-col items-center text-center">
+                    <span
+                      className="z-10 size-3 rounded-full bg-primary ring-2 ring-surface"
+                      aria-hidden="true"
+                    />
+                    <strong className="mt-1 text-xs leading-tight text-slate-900">
+                      7 días después
+                    </strong>
+                    <span className="text-xs leading-tight text-slate-700">
+                      medidor colocado por la distribuidora
+                    </span>
+                  </li>
                 </ol>
               </div>
-              <ul className="mt-4 grid gap-2.5 text-sm text-foreground sm:grid-cols-1 lg:mt-6 lg:gap-3">
+              <button
+                type="button"
+                onClick={() => goToForm("cta_hero")}
+                className="mt-6 hidden h-12 items-center justify-center rounded-xl bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-strong lg:inline-flex"
+              >
+                Iniciar mi trámite
+              </button>
+              <ul className="mt-4 grid gap-2.5 text-xs text-slate-900 sm:grid-cols-1 lg:mt-6 lg:gap-3 lg:text-sm lg:text-foreground">
                 {[
                   "Instalación bajo norma",
                   "Certificado DCI firmado por electricista matriculado",
@@ -242,7 +265,7 @@ function Landing() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-sm text-muted-foreground lg:mt-5">
+              <p className="mt-3 text-xs text-slate-700 lg:mt-5 lg:text-sm lg:text-muted-foreground">
                 {BUSINESS.name} · Electricista matriculado {BUSINESS.matricula}
               </p>
             </div>
@@ -250,7 +273,7 @@ function Landing() {
               <img
                 src="/images/trabajos/06-pilar-ladrillo-hero.jpg"
                 alt="Pilar de medidor terminado en Zona Sur"
-                className="aspect-[4/5] w-full rounded-2xl object-cover"
+                className="aspect-[4/3] w-full rounded-2xl object-cover"
               />
               <div className="absolute -bottom-6 -left-5 w-[min(22rem,calc(100%+1.25rem))] rounded-2xl bg-white p-5 shadow-card">
                 <h2 className="text-lg font-bold tracking-tight text-foreground">
